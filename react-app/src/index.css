@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Raya Shop reference palette */
+  --raya-blue: #004996;
+  --raya-blue-dark: #003366;
+  --raya-blue-soft: #e8f2fb;
+  --raya-blue-muted: #b8d4ee;
+  --raya-yellow: #ffd400;
+  --raya-price: #d0011b;
+  --raya-border-card: #eeeeee;
+  --raya-footer-bg: #0046be;
+  --raya-footer-deep: #003578;
+  --raya-font: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Bootstrap primary = brand blue (cards, buttons, links) */
+  --bs-primary: #004996;
+  --bs-primary-rgb: 0, 73, 150;
+  font-family: var(--raya-font);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir='ltr'] {
+  letter-spacing: 0.01em;
+}
+
+body {
+  margin: 0;
+}
+
+html {
+  scroll-padding-top: 0.5rem;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: var(--raya-font);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.raya-container {
+  max-width: min(100%, 1580px);
+  margin-inline: auto;
+  padding-inline: clamp(0.85rem, 2.2vw, 2rem);
+}

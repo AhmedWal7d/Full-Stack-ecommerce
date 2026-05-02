@@ -1,0 +1,1051 @@
+/* ——— Raya layout helpers ——— */
+
+.raya-category-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.raya-category-item {
+  scroll-snap-align: start;
+}
+
+/* ——— Product section (slider cards) ——— */
+
+.raya-product-section__title {
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  letter-spacing: 0.02em;
+}
+
+.raya-product-slider-wrap {
+  padding-inline: 0;
+}
+
+@media (min-width: 576px) {
+  .raya-product-slider-wrap {
+    padding-inline: 2.75rem;
+  }
+}
+
+.raya-product-slider {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.raya-product-slider--no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.raya-product-slider--no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.raya-product-slide {
+  width: min(260px, 78vw);
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1200px) {
+  .raya-product-slide {
+    width: min(240px, 19vw);
+  }
+}
+
+.raya-product-card {
+  border: 1px solid var(--raya-border-card, #eeeeee) !important;
+  border-radius: 8px !important;
+  background: #fff;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.raya-product-card:hover {
+  box-shadow: 0 4px 18px rgba(0, 73, 150, 0.1) !important;
+  transform: translateY(-2px);
+  border-color: #dde8f2 !important;
+}
+
+.raya-product-card__media {
+  background: #fafbfc;
+  border-radius: 6px;
+}
+
+.raya-card-icon-btn {
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.raya-card-icon-btn:hover {
+  opacity: 1;
+}
+
+.raya-product-card__title {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.5rem;
+}
+
+/* ——— Add to cart (product card) ——— */
+.raya-add-to-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--raya-blue-muted);
+  border-radius: 999px;
+  font-family: var(--raya-font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--raya-blue);
+  background: linear-gradient(180deg, #ffffff 0%, var(--raya-blue-soft) 100%);
+  box-shadow:
+    0 1px 0 rgba(0, 73, 150, 0.08),
+    0 2px 10px rgba(0, 73, 150, 0.07);
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    background 0.18s ease;
+}
+
+.raya-add-to-cart:hover {
+  color: var(--raya-blue-dark);
+  border-color: var(--raya-blue);
+  background: linear-gradient(180deg, #ffffff 0%, #d9e9f8 100%);
+  box-shadow:
+    0 2px 0 rgba(0, 73, 150, 0.06),
+    0 4px 14px rgba(0, 73, 150, 0.12);
+  transform: translateY(-1px);
+}
+
+.raya-add-to-cart:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 6px rgba(0, 73, 150, 0.1);
+}
+
+.raya-add-to-cart:focus-visible {
+  outline: 2px solid var(--raya-yellow);
+  outline-offset: 2px;
+}
+
+.raya-add-to-cart__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--raya-yellow);
+  color: #1a1a1a;
+  font-size: 0.82rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.raya-add-to-cart__label {
+  text-align: center;
+  padding-inline-end: 0.15rem;
+}
+
+.raya-badge-raya {
+  background: var(--raya-blue-soft) !important;
+  color: var(--raya-blue) !important;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.raya-badge-hot {
+  background: #fde8ea !important;
+  color: var(--raya-price) !important;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.raya-price-current {
+  font-size: 1.1rem;
+  color: var(--raya-price);
+}
+
+.raya-price-old {
+  text-decoration: line-through;
+}
+
+.raya-discount-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--raya-price);
+  background: #fff0f1;
+  border: 1px solid #f5c6cb;
+  border-radius: 999px;
+  padding: 0.15rem 0.45rem;
+}
+
+.raya-installment {
+  line-height: 1.35;
+}
+
+.raya-promo-line {
+  color: var(--raya-blue);
+}
+
+/* Navbar: sticky خارج عمود flex + تغيير شكل عند التمرير */
+.raya-navbar-shell {
+  top: 0;
+  /* فوق محتوى الصفحة (سلايدر وغيره)؛ الدرج الجانبي أعلى من الهيدر عند الفتح */
+  z-index: 1100;
+  overflow: visible;
+  transition: box-shadow 0.28s ease;
+}
+
+.raya-navbar-shell .raya-topbar {
+  max-height: 4rem;
+  opacity: 1;
+  overflow: hidden;
+  transition:
+    max-height 0.32s ease,
+    opacity 0.22s ease,
+    padding 0.22s ease;
+}
+
+.raya-navbar-shell.raya-navbar--scrolled {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+.raya-navbar-shell.raya-navbar--scrolled .raya-topbar {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+
+.raya-navbar-shell .raya-nav-main-row {
+  transition: padding 0.25s ease;
+  overflow: visible;
+}
+
+.raya-navbar-shell.raya-navbar--scrolled .raya-nav-main-row {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+
+@media (min-width: 992px) {
+  .raya-navbar-shell.raya-navbar--scrolled .raya-nav-main-row {
+    padding-top: 0.55rem !important;
+    padding-bottom: 0.55rem !important;
+  }
+}
+
+.raya-card-nav {
+  position: absolute;
+  top: calc(50% + 0.85rem);
+  translate: 0 -50%;
+  z-index: 2;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 1px solid #c5d9ec !important;
+  background: var(--raya-blue-soft) !important;
+  color: var(--raya-blue) !important;
+  box-shadow: 0 1px 4px rgba(0, 73, 150, 0.12);
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.raya-card-nav:hover {
+  background: #fff !important;
+  color: var(--raya-blue-dark) !important;
+  box-shadow: 0 2px 8px rgba(0, 73, 150, 0.18);
+}
+
+.raya-card-nav--prev {
+  inset-inline-start: 0;
+}
+
+.raya-card-nav--next {
+  inset-inline-end: 0;
+}
+
+@media (max-width: 575.98px) {
+  .raya-card-nav--prev,
+  .raya-card-nav--next {
+    display: none !important;
+  }
+}
+
+/* زر «استكشف / عرض الكل» — خلفية بيضاء وحدود زرقاء (زي المرجع) */
+.raya-view-all-pill {
+  background: #fff !important;
+  border: 2px solid var(--raya-blue) !important;
+  color: var(--raya-blue) !important;
+  box-shadow: 0 2px 12px rgba(0, 73, 150, 0.12);
+}
+
+.raya-view-all-pill:hover {
+  background: var(--raya-blue-soft) !important;
+  color: var(--raya-blue-dark) !important;
+  border-color: var(--raya-blue-dark) !important;
+}
+
+.raya-view-all-pill__icon {
+  width: 2rem;
+  height: 2rem;
+  background: var(--raya-blue);
+  color: #fff;
+}
+
+.raya-view-all-pill:hover .raya-view-all-pill__icon {
+  background: var(--raya-blue-dark);
+}
+
+/* Top bar + header */
+.raya-topbar {
+  background: var(--raya-blue-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.raya-topbar-link {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-decoration: none;
+  padding: 0.35rem 0;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.raya-topbar-link:hover {
+  color: #fff !important;
+  opacity: 1;
+}
+
+.raya-nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  inset-inline-end: 0;
+  z-index: 1200;
+  min-width: 13.5rem;
+  max-width: min(22rem, 92vw);
+  max-height: min(70vh, 24rem);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #0f172a;
+  border: 1px solid rgba(0, 73, 150, 0.12);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.04),
+    0 12px 28px rgba(15, 23, 42, 0.08),
+    0 28px 64px -16px rgba(0, 73, 150, 0.28);
+  overflow: hidden;
+  animation: raya-dropdown-in 0.18s ease-out;
+}
+
+@keyframes raya-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.raya-nav-dropdown-menu--cat {
+  min-width: 14.25rem;
+}
+
+.raya-nav-dropdown-header {
+  flex-shrink: 0;
+  padding: 0.65rem 1rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--raya-blue-dark);
+  background: linear-gradient(180deg, #eef4fb 0%, #f8fafc 55%, #fff 100%);
+  border-bottom: 1px solid rgba(0, 73, 150, 0.08);
+}
+
+.raya-nav-dropdown-body {
+  padding: 0.35rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.raya-nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  margin: 0.1rem 0;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a !important;
+  white-space: nowrap;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.raya-nav-dropdown-item__icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: rgba(0, 73, 150, 0.08);
+  color: var(--raya-blue-dark);
+  flex-shrink: 0;
+}
+
+.raya-nav-dropdown-item:hover {
+  background: linear-gradient(90deg, #eef4fb, #f0f7ff);
+  color: var(--raya-blue-dark) !important;
+}
+
+.raya-nav-dropdown-item:hover .raya-nav-dropdown-item__icon {
+  background: rgba(0, 73, 150, 0.14);
+  color: var(--raya-blue);
+}
+
+.raya-nav-dropdown-item:focus-visible {
+  outline: 2px solid var(--raya-blue);
+  outline-offset: 2px;
+}
+
+.raya-cat-more-btn {
+  color: var(--raya-blue) !important;
+}
+
+.raya-cat-more-btn:hover {
+  color: var(--raya-blue-dark) !important;
+}
+
+.raya-header-main {
+  background: var(--raya-blue);
+  overflow: visible;
+}
+
+.raya-nav-icon {
+  color: #fff;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+a.raya-nav-icon:hover,
+button.raya-nav-icon:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.raya-search-input {
+  border: 0 !important;
+  box-shadow: none !important;
+  min-height: 2.65rem;
+  font-weight: 500;
+}
+
+/* لوحة اقتراحات البحث: الموضع يُحدَّد inline (Portal + fixed) عند الحاجة */
+.raya-nav-search-panel {
+  max-height: min(70vh, 22rem);
+  overflow: hidden auto;
+  background: #fff;
+  color: #0f172a;
+  border-color: rgba(0, 73, 150, 0.12) !important;
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 18px 40px -12px rgba(0, 73, 150, 0.2);
+}
+
+.raya-nav-search-item {
+  transition: background 0.12s ease;
+}
+
+.raya-nav-search-item:hover {
+  background: #eef4fb;
+}
+
+.raya-product-detail-page {
+  background: linear-gradient(180deg, #f4f8fd 0%, #f8fafc 38%, #fff 100%);
+}
+
+.raya-product-detail-breadcrumb {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 73, 150, 0.1);
+  box-shadow: 0 2px 12px rgba(0, 73, 150, 0.06);
+}
+
+.raya-product-detail {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0, 73, 150, 0.08) !important;
+  box-shadow:
+    0 4px 6px -1px rgba(15, 23, 42, 0.04),
+    0 18px 42px -12px rgba(0, 73, 150, 0.12) !important;
+}
+
+.raya-product-detail__gallery {
+  background: linear-gradient(145deg, #e8f2fb 0%, #f8fbff 45%, #ffffff 100%);
+  border-inline-end: 1px solid rgba(0, 73, 150, 0.06);
+}
+
+@media (max-width: 991.98px) {
+  .raya-product-detail__gallery {
+    border-inline-end: 0;
+    border-bottom: 1px solid rgba(0, 73, 150, 0.06);
+  }
+}
+
+.raya-product-detail__visual {
+  max-width: min(100%, 520px);
+  margin-inline: auto;
+  border-radius: 1.15rem;
+  background: #fff;
+  border: 1px solid rgba(0, 73, 150, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 28px rgba(0, 73, 150, 0.08);
+}
+
+.raya-product-detail__info {
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+}
+
+.raya-product-detail__eyebrow {
+  letter-spacing: 0.08em;
+  color: var(--raya-blue) !important;
+}
+
+.raya-product-detail__title {
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.raya-product-detail__price {
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+}
+
+.raya-product-detail__rating {
+  background: rgba(255, 212, 0, 0.18);
+  border: 1px solid rgba(212, 168, 0, 0.25);
+}
+
+.raya-product-detail__panel {
+  background: linear-gradient(135deg, #eef5fc 0%, #f5f9ff 100%);
+  border: 1px solid rgba(0, 73, 150, 0.1);
+}
+
+.raya-product-detail__panel--muted {
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.raya-product-detail__trust {
+  line-height: 1.65;
+}
+
+.raya-product-detail__cta {
+  box-shadow: 0 4px 14px rgba(0, 73, 150, 0.22);
+}
+
+.raya-product-detail__wish {
+  min-width: 3.25rem;
+}
+
+.raya-product-detail-related {
+  position: relative;
+  z-index: 1;
+  margin-top: 2rem;
+  padding: 1.5rem 1rem 1.75rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f6fc 100%);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(0, 73, 150, 0.1);
+  box-shadow: 0 10px 36px rgba(0, 73, 150, 0.08);
+  overflow: visible;
+}
+
+@media (min-width: 576px) {
+  .raya-product-detail-related {
+    padding: 1.75rem 1.25rem 2rem;
+  }
+}
+
+.raya-product-detail-related .raya-product-slider {
+  min-height: 14rem;
+}
+
+.raya-product-detail-related .raya-card-nav {
+  z-index: 5;
+}
+
+.raya-product-detail-related__sub {
+  max-width: 42rem;
+  line-height: 1.55;
+}
+
+.raya-product-detail-related__wrap {
+  margin-bottom: 0.25rem;
+}
+
+.raya-cat-strip {
+  background: var(--raya-blue-soft);
+  border-color: #d9e6f2 !important;
+}
+
+.raya-cat-nav-row {
+  align-items: center;
+}
+
+.raya-cat-strip .raya-cat-scroll-inner {
+  gap: 0.35rem 1.25rem;
+  flex-wrap: nowrap;
+  border: 0;
+  margin: 0;
+}
+
+.raya-cat-more-wrap {
+  z-index: 20;
+}
+
+.raya-cat-link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--raya-blue);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.raya-cat-link:hover {
+  color: var(--raya-blue-dark);
+}
+
+.raya-cat-link.is-active {
+  color: var(--raya-blue);
+  border-bottom-color: var(--raya-blue);
+}
+
+/* Mobile drawer */
+.raya-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1090;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.raya-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.raya-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: min(20rem, 88vw);
+  background: #fff;
+  z-index: 1150;
+  box-shadow: 0 0 2rem rgba(0, 0, 0, 0.18);
+  transform: translateX(-110%);
+  transition: transform 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+[dir='rtl'] .raya-drawer {
+  right: 0;
+  transform: translateX(110%);
+}
+
+[dir='ltr'] .raya-drawer {
+  left: 0;
+  transform: translateX(-110%);
+}
+
+.raya-drawer.is-open {
+  transform: translateX(0) !important;
+}
+
+.raya-drawer-head {
+  padding: 1rem 1.1rem;
+  background: var(--raya-blue);
+  color: #fff;
+  font-weight: 700;
+}
+
+.raya-drawer-link {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+  color: #212529;
+  text-decoration: none;
+  border-bottom: 1px solid #eef1f4;
+}
+
+.raya-drawer-link:hover {
+  background: #f8f9fa;
+  color: var(--raya-blue);
+}
+
+/* Trust + promo */
+.raya-trust-icon {
+  width: 3rem;
+  height: 3rem;
+  background: linear-gradient(135deg, var(--raya-blue), #0066c0);
+}
+
+.raya-promo-scroll {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.raya-promo-tile {
+  scroll-snap-align: start;
+}
+
+/* Footer */
+.raya-footer {
+  background: var(--raya-footer-bg, #0046be);
+}
+
+.raya-footer-heading {
+  letter-spacing: 0.02em;
+}
+
+.raya-footer-link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.raya-footer-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.raya-footer-bar {
+  background: var(--raya-footer-deep, #003578);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.raya-footer-newsletter .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.raya-footer-newsletter .form-control:focus {
+  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+
+/* أزرار عائمة: عمود ثابت من أسفل الشاشة (نهاية الصفحة) */
+.raya-fab-stack {
+  position: fixed;
+  z-index: 1070;
+  inset-inline-start: max(0.75rem, env(safe-area-inset-left));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.raya-fab-stack > * {
+  pointer-events: auto;
+}
+
+.raya-fab-stack .raya-fab {
+  position: static;
+  width: 3.1rem;
+  height: 3.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.raya-fab-stack .raya-fab--top {
+  width: 2.85rem;
+  height: 2.85rem;
+}
+
+.raya-fab--chat {
+  background: var(--raya-blue) !important;
+  color: #fff !important;
+}
+
+.raya-fab--luck {
+  width: auto !important;
+  min-height: 2.75rem;
+  height: auto !important;
+  padding-inline: 1rem !important;
+  background: #198754 !important;
+}
+
+/* ——— Admin panel (مسار /admin) ——— */
+.admin-page {
+  background: linear-gradient(165deg, #0a1628 0%, #132a4a 45%, #0d1f38 100%);
+  color: #e8eef5;
+}
+
+.admin-header {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.admin-header .admin-lang-toggle .btn {
+  font-size: 0.8rem;
+  padding-inline: 0.65rem;
+}
+
+.admin-header .admin-lang-toggle .btn.active {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.admin-login-card .admin-lang-toggle .btn {
+  font-size: 0.8rem;
+}
+
+.admin-login-card .admin-lang-toggle .btn.active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+
+/* تأكيد الحذف فوق مودال التعديل */
+.admin-confirm-dialog.modal {
+  z-index: 1080;
+}
+
+.admin-confirm-backdrop {
+  z-index: 1075;
+}
+
+/* مودالات الإدارة: عنوان واضح وزر إغلاق في الطرف المقابل بدون تلاصق */
+.admin-modal-header {
+  flex-wrap: nowrap;
+}
+
+.admin-modal-header .btn-close {
+  margin: 0 !important;
+  padding: 0.5rem;
+  align-self: flex-start;
+}
+
+.admin-modal-header .modal-title {
+  line-height: 1.35;
+}
+
+.admin-login-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.admin-login-card .form-control {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.admin-sidebar {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.admin-sidebar .list-group-item {
+  color: #e8eef5;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: transparent;
+}
+
+.admin-sidebar .list-group-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.admin-sidebar .list-group-item.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 500;
+}
+
+.admin-sidebar .admin-nav-ico {
+  opacity: 0.8;
+}
+
+.admin-sidebar .list-group-item.active .admin-nav-ico {
+  opacity: 1;
+}
+
+.admin-content-card {
+  background: rgba(255, 255, 255, 0.98);
+  color: #212529;
+}
+
+/* Mid-banners admin data table */
+.admin-mid-banners-datatable.admin-content-card {
+  border: 1px solid rgba(13, 31, 56, 0.08);
+  box-shadow: 0 6px 28px rgba(10, 22, 40, 0.1);
+}
+
+.admin-mid-banners-datatable .admin-datatable-toolbar {
+  background: linear-gradient(180deg, #f1f4f9 0%, #fff 55%);
+}
+
+.admin-mid-banners-datatable .datatable-toolbar-title {
+  letter-spacing: 0.04em;
+}
+
+.admin-mid-banners-datatable .admin-datatable-search {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(13, 31, 56, 0.1);
+  box-shadow: 0 1px 2px rgba(10, 22, 40, 0.04);
+}
+
+.admin-mid-banners-datatable .admin-datatable-search .input-group-text {
+  border: 0;
+  background: #fff;
+}
+
+.admin-mid-banners-datatable .admin-datatable-search .form-control {
+  border: 0;
+  box-shadow: none;
+}
+
+.admin-mid-banners-datatable .admin-datatable-sort .btn {
+  min-width: 2.25rem;
+}
+
+.admin-mid-banners-datatable .admin-datatable-sort .btn.active {
+  background: #e7f1ff;
+  border-color: #b6d4fe;
+  color: #0a58ca;
+}
+
+.admin-mid-banners-datatable .table-responsive {
+  max-height: min(70vh, 720px);
+}
+
+.admin-mid-banners-datatable .admin-datatable-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #6c757d;
+  background: #f8f9fb;
+  border-bottom: 1px solid rgba(13, 31, 56, 0.1);
+  box-shadow: 0 1px 0 rgba(13, 31, 56, 0.06);
+  white-space: nowrap;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.admin-mid-banners-datatable .admin-datatable-table tbody td {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  border-bottom-color: rgba(13, 31, 56, 0.06);
+}
+
+.admin-mid-banners-datatable .admin-datatable-table tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.045);
+}
+
+.admin-mid-banners-datatable .admin-datatable-thumb {
+  width: 104px;
+  max-width: 104px;
+  aspect-ratio: 21 / 9;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: #f1f3f5;
+  border: 1px solid rgba(13, 31, 56, 0.08);
+}
+
+.admin-mid-banners-datatable .admin-datatable-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-mid-banners-datatable .admin-datatable-actions .btn {
+  min-width: 2.1rem;
+}
+
+.admin-mid-banners-datatable .admin-datatable-empty,
+.admin-mid-banners-datatable .admin-datatable-loading {
+  min-height: 12rem;
+}
+
+/* Mid-banner modal: active toggle */
+.admin-mid-banner-active-panel {
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+  border-color: rgba(13, 31, 56, 0.1) !important;
+  box-shadow: 0 1px 3px rgba(10, 22, 40, 0.06);
+  min-height: 3.25rem;
+}
+
+.admin-mid-banner-active-switch .form-check-input {
+  width: 2.85rem;
+  height: 1.45rem;
+  margin-inline-start: 0;
+  cursor: pointer;
+  border-radius: 2rem;
+}
+
+.admin-mid-banner-active-switch .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.admin-mid-banner-active-switch .form-check-input:checked {
+  background-color: #198754;
+  border-color: #157347;
+}
+
